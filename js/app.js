@@ -56,13 +56,11 @@ const App = {
     updateModeBanner() {
         const banner = document.getElementById('demo-banner');
         if (banner && AppConfig.mode === 'AWS') {
-            banner.style.background = 'linear-gradient(90deg, #ecfdf5, #d1fae5)';
-            banner.style.borderBottomColor = '#6ee7b7';
-            banner.style.color = '#065f46';
+            banner.classList.add('aws-connected');
             const region = AppConfig.aws.region || 'ap-southeast-2';
             banner.innerHTML = `
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                <span><strong>AWS CONNECTED (${escapeHtml(region)})</strong> — Live API Gateway: <code style="background:rgba(0,0,0,0.06);padding:2px 6px;border-radius:4px">${escapeHtml(AppConfig.aws.apiBaseUrl)}</code></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span><strong>AWS CONNECTED (${escapeHtml(region)})</strong> — Live API Gateway: <code>${escapeHtml(AppConfig.aws.apiBaseUrl)}</code></span>
             `;
 
             // If Cognito is not fully configured, update the login notice
@@ -72,7 +70,7 @@ const App = {
                     demoCreds.innerHTML = `
                         <p><strong>AWS Cognito Status:</strong></p>
                         <p>User Pool ID: <code style="font-size:0.75rem">${escapeHtml(AppConfig.aws.cognitoUserPoolId || 'Not set')}</code></p>
-                        <p style="color:var(--amber-700)">App Client ID pending: Set <code>cognitoClientId</code> in <code>js/env.js</code> to enable organiser sign-in.</p>
+                        <p style="color:var(--lost)">App Client ID pending: Set <code>cognitoClientId</code> in <code>js/env.js</code> to enable organiser sign-in.</p>
                         <p><small>Public browsing &amp; reporting remain active without login.</small></p>
                     `;
                 } else {
@@ -237,7 +235,7 @@ const App = {
             }
 
             const imageHtml = item.imageUrl
-                ? `<div class="item-card-image"><img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.itemName)}" onerror="this.onerror=null; this.parentElement.className='item-card-no-image'; this.parentElement.innerHTML='<svg width=\\'32\\' height=\\'32\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\' ry=\\'2\\'></rect><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'></circle><polyline points=\\'21 15 16 10 5 21\\'></polyline></svg><p>No photo</p>';"></div>`
+                ? `<div class="item-card-image"><img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.itemName)}" loading="lazy" onerror="this.onerror=null; this.parentElement.className='item-card-no-image'; this.parentElement.innerHTML='<svg width=\\'32\\' height=\\'32\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\'><rect x=\\'3\\' y=\\'3\\' width=\\'18\\' height=\\'18\\' rx=\\'2\\' ry=\\'2\\'></rect><circle cx=\\'8.5\\' cy=\\'8.5\\' r=\\'1.5\\'></circle><polyline points=\\'21 15 16 10 5 21\\'></polyline></svg><p>No photo</p>';"></div>`
                 : `<div class="item-card-no-image">
                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                        <p>No photo</p>
@@ -258,7 +256,7 @@ const App = {
             card.innerHTML = `
                 ${imageHtml}
                 <div class="item-card-body">
-                    <div class="item-card-badges">${reportBadge}${statusBadge}</div>
+                    <div class="item-card-badges">${reportBadge}${statusBadge}<span class="item-card-category">${escapeHtml(item.category)}</span></div>
                     <h3 class="item-card-title">${escapeHtml(item.itemName)}</h3>
                     <p class="item-card-desc">${escapeHtml(item.description)}</p>
                     <div class="item-card-meta">
@@ -380,11 +378,11 @@ const App = {
         });
 
         // Drag and drop
-        area.addEventListener('dragover', (e) => { e.preventDefault(); area.style.borderColor = 'var(--primary-400)'; });
-        area.addEventListener('dragleave', () => { area.style.borderColor = ''; });
+        area.addEventListener('dragover', (e) => { e.preventDefault(); area.classList.add('dragover'); });
+        area.addEventListener('dragleave', () => { area.classList.remove('dragover'); });
         area.addEventListener('drop', (e) => {
             e.preventDefault();
-            area.style.borderColor = '';
+            area.classList.remove('dragover');
             if (e.dataTransfer.files.length) {
                 input.files = e.dataTransfer.files;
                 input.dispatchEvent(new Event('change'));
