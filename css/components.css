@@ -1,179 +1,200 @@
 /* ===================================================================
    Campus Lost & Found — Component-Level Styles
-   Specific overrides and component compositions
+   Editorial accents, overlays, dialogs, and interactive states
    =================================================================== */
 
-/* ---------- Dashboard Item Cards — category-specific accent ---------- */
-.item-card[data-category="Electronics"] .item-card-body { border-top: 3px solid var(--primary-400); }
-.item-card[data-category="Books & Stationery"] .item-card-body { border-top: 3px solid #a78bfa; }
-.item-card[data-category="Clothing"] .item-card-body { border-top: 3px solid #f472b6; }
-.item-card[data-category="ID Cards & Documents"] .item-card-body { border-top: 3px solid var(--amber-400); }
-.item-card[data-category="Keys"] .item-card-body { border-top: 3px solid #fb923c; }
-.item-card[data-category="Bags & Wallets"] .item-card-body { border-top: 3px solid var(--green-400); }
-.item-card[data-category="Sports Equipment"] .item-card-body { border-top: 3px solid #38bdf8; }
-.item-card[data-category="Other"] .item-card-body { border-top: 3px solid var(--gray-400); }
+/* ---------- Item card category accents ---------- */
+.item-card[data-category="Electronics"]           { --cat-color: #486C86; }
+.item-card[data-category="Books & Stationery"]    { --cat-color: #7A5EA6; }
+.item-card[data-category="Clothing"]              { --cat-color: #B2526D; }
+.item-card[data-category="ID Cards & Documents"]  { --cat-color: #A97213; }
+.item-card[data-category="Keys"]                  { --cat-color: #C05621; }
+.item-card[data-category="Bags & Wallets"]        { --cat-color: #47795B; }
+.item-card[data-category="Sports Equipment"]      { --cat-color: #2F7C88; }
+.item-card[data-category="Other"]                 { --cat-color: #756D5F; }
 
-/* ---------- Collected overlay on card ---------- */
+/* ---------- Collected state on card ---------- */
 .item-card.collected {
-    opacity: 0.75;
+    opacity: 0.74;
+}
+
+.item-card.collected:hover {
+    opacity: 1;
 }
 
 .item-card.collected::before {
     content: '✓ Collected';
     position: absolute;
-    top: 12px;
-    right: 12px;
-    background: rgba(15, 23, 42, 0.8);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 100px;
-    font-size: 0.72rem;
+    top: 14px;
+    right: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.62rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.09em;
     z-index: 5;
-    backdrop-filter: blur(4px);
 }
 
-.item-card.collected:hover { opacity: 0.9; }
+/* ---------- Demo data label ---------- */
+.demo-label {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 0.6rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(251, 248, 241, 0.92);
+    border: 1px solid #E5C89B;
+    color: #8A4F08;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 5;
+}
 
-/* ---------- Stat card pulse animation ---------- */
+/* ---------- Stat card count animation ---------- */
 @keyframes pulseStat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
 }
 
 .stat-card.animate .stat-number {
-    animation: pulseStat 0.5s ease;
+    animation: pulseStat 520ms var(--ease);
 }
 
-/* ---------- Form submit loading ---------- */
+/* ---------- Button loading state ---------- */
 .btn.loading {
     position: relative;
     color: transparent !important;
     pointer-events: none;
 }
 
+.btn.loading svg {
+    opacity: 0;
+}
+
 .btn.loading::after {
     content: '';
     position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 2px solid rgba(255,255,255,0.3);
-    border-top-color: white;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #FFFFFF;
     border-radius: 50%;
-    animation: spin 0.6s linear infinite;
+    animation: spin 600ms linear infinite;
 }
 
-/* ---------- Category tag in modal ---------- */
+.btn-outline.loading::after {
+    border-color: rgba(23, 21, 18, 0.2);
+    border-top-color: var(--ink);
+}
+
+/* ---------- Category badge ---------- */
 .badge-category {
-    background: var(--gray-100);
-    color: var(--gray-600);
+    background: var(--paper-deep);
+    color: var(--muted);
+    border-color: var(--line);
 }
 
-/* ---------- Item ID mono ---------- */
-.mono {
-    font-family: 'Courier New', monospace;
-    font-size: 0.82rem;
-    color: var(--gray-500);
+/* ---------- Organiser card hints ---------- */
+.item-card.organiser-card.organiser-found .item-card-body::after,
+.item-card.organiser-card.organiser-lost .item-card-body::after {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
 }
 
-/* ---------- Organiser panel item cards - show contextual hint ---------- */
 .item-card.organiser-card.organiser-found .item-card-body::after {
     content: 'Click to verify collection →';
-    display: block;
-    margin-top: 10px;
-    font-size: 0.78rem;
-    color: var(--primary-500);
-    font-weight: 600;
+    color: var(--accent);
 }
 
 .item-card.organiser-card.organiser-lost .item-card-body::after {
     content: 'Click to view details →';
-    display: block;
-    margin-top: 10px;
-    font-size: 0.78rem;
-    color: var(--gray-500);
-    font-weight: 600;
+    color: var(--muted);
 }
 
 /* ---------- History table badges ---------- */
 .history-table .badge {
-    font-size: 0.7rem;
+    font-size: 0.6rem;
 }
 
-/* ---------- Stagger animation for item cards ---------- */
+/* ---------- Staggered card reveal ---------- */
 .item-card {
-    opacity: 0;
-    animation: cardAppear 0.4s ease forwards;
+    opacity: 1;
+    animation: cardAppear 460ms var(--ease) backwards;
+    animation-delay: var(--delay, 0ms);
 }
 
 @keyframes cardAppear {
-    from { opacity: 0; transform: translateY(16px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-/* Apply stagger via inline --delay custom property set by JS */
-.item-card { animation-delay: var(--delay, 0ms); }
-
-/* When card is in collected state, lower the translateY origin */
-.item-card.collected { animation-delay: var(--delay, 0ms); }
-
-/* ---------- Demo data label on cards ---------- */
-.demo-label {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    font-size: 0.65rem;
-    padding: 2px 8px;
-    border-radius: 100px;
-    background: rgba(251, 191, 36, 0.2);
-    color: var(--amber-600);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* ---------- Confirmation dialog styles ---------- */
+/* ---------- Confirmation dialog ---------- */
 .confirm-dialog-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(23, 21, 18, 0.62);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
     z-index: 2500;
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: fadeIn 0.15s ease;
+    padding: 20px;
+    animation: fadeIn 160ms var(--ease);
 }
 
 .confirm-dialog {
-    background: white;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    padding: 32px;
-    max-width: 400px;
-    width: 90%;
-    text-align: center;
+    padding: 30px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: left;
     box-shadow: var(--shadow-xl);
-    animation: slideUp 0.2s ease;
+    animation: slideUp 220ms var(--ease);
 }
 
 .confirm-dialog h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--gray-900);
-    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 10px;
 }
 
 .confirm-dialog p {
-    font-size: 0.9rem;
-    color: var(--gray-600);
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
     margin-bottom: 24px;
 }
 
 .confirm-dialog-actions {
     display: flex;
-    gap: 12px;
-    justify-content: center;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
 }
 
 /* ---------- Lost Item Suggestions Dropdown ---------- */
@@ -183,18 +204,17 @@
 
 .suggestions-dropdown {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 6px);
     left: 0;
     right: 0;
-    background: var(--bg-card);
-    border: 1px solid var(--primary-300);
-    border-top: none;
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
     box-shadow: var(--shadow-lg);
     max-height: 280px;
     overflow-y: auto;
     z-index: 100;
-    animation: dropdownIn 0.2s ease;
+    animation: dropdownIn 200ms var(--ease);
 }
 
 @keyframes dropdownIn {
@@ -203,39 +223,41 @@
 }
 
 .suggestion-item {
-    padding: 10px 14px;
+    padding: 12px 16px;
     cursor: pointer;
-    border-bottom: 1px solid var(--gray-100);
+    border-bottom: 1px solid var(--line-soft);
     transition: background var(--transition-fast);
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.suggestion-item:last-child { border-bottom: none; }
+.suggestion-item:last-child {
+    border-bottom: none;
+}
 
 .suggestion-item:hover,
 .suggestion-item.active {
-    background: var(--primary-50);
+    background: var(--paper);
 }
 
 .suggestion-item-name {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: var(--gray-800);
+    color: var(--ink);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .suggestion-item-name .badge {
-    font-size: 0.65rem;
-    padding: 1px 7px;
+    font-size: 0.58rem;
+    padding: 2px 8px;
 }
 
 .suggestion-item-meta {
-    font-size: 0.78rem;
-    color: var(--gray-500);
+    font-size: 0.74rem;
+    color: var(--muted);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -246,68 +268,78 @@
 }
 
 .suggestion-header {
-    padding: 8px 14px;
-    font-size: 0.72rem;
-    font-weight: 700;
+    padding: 9px 16px;
+    font-size: 0.62rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--gray-400);
-    background: var(--gray-50);
-    border-bottom: 1px solid var(--gray-100);
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: var(--paper-deep);
+    border-bottom: 1px solid var(--line);
     position: sticky;
     top: 0;
 }
 
 .suggestion-no-match {
-    padding: 16px 14px;
+    padding: 16px;
     text-align: center;
-    font-size: 0.85rem;
-    color: var(--gray-400);
+    font-size: 0.82rem;
+    color: var(--muted-light);
 }
 
-/* Auto-fill banner shown when a lost item is selected */
+/* ---------- Matched-item banner ---------- */
 .matched-item-banner {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 10px 14px;
     margin-top: 8px;
-    background: linear-gradient(135deg, var(--green-50), #ecfdf5);
-    border: 1px solid var(--green-400);
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    color: var(--green-700);
+    background: var(--found-soft);
+    border: 1px solid #BBD5C4;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    color: var(--found);
     font-weight: 500;
-    animation: fadeSlideIn 0.3s ease;
+    animation: bannerReveal 260ms var(--ease);
 }
 
-.matched-item-banner svg { flex-shrink: 0; }
+@keyframes bannerReveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.matched-item-banner svg {
+    flex-shrink: 0;
+}
 
 .matched-item-banner .btn-clear-match {
     margin-left: auto;
     background: none;
-    border: 1px solid var(--green-400);
-    color: var(--green-700);
-    padding: 3px 10px;
-    font-size: 0.75rem;
+    border: 1px solid #BBD5C4;
+    color: var(--found);
+    padding: 4px 12px;
+    font-size: 0.72rem;
     font-weight: 600;
-    border-radius: 100px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: background var(--transition-fast);
 }
 
 .matched-item-banner .btn-clear-match:hover {
-    background: var(--green-100);
+    background: #C9E0D0;
 }
 
-/* Form hint text */
+/* ---------- Form hint ---------- */
 .form-hint {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.78rem;
-    color: var(--gray-400);
+    font-size: 0.76rem;
+    color: var(--muted);
     margin-top: 4px;
 }
 
-.form-hint svg { flex-shrink: 0; color: var(--primary-400); }
+.form-hint svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
