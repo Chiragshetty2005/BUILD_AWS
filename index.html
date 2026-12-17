@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Campus Lost and Found Management System - Report, track, and manage lost and found items on campus with secure collection verification.">
     <title>Campus Lost &amp; Found | Management System</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E4471A' stroke-width='2'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -57,7 +57,7 @@
     <!-- ========== DEMO MODE BANNER ========== -->
     <div class="demo-banner" id="demo-banner">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        <span><strong>LOCAL DEMO MODE</strong> — Data is simulated and stored in browser memory. No AWS services are connected.</span>
+        <span><strong>LOCAL DEMO MODE</strong> — local simulated data<span class="banner-extra">. No AWS services connected.</span></span>
     </div>
 
     <!-- ========== MAIN CONTENT AREA ========== -->
@@ -67,8 +67,12 @@
         <section class="page active" id="page-dashboard">
             <!-- Summary Cards -->
             <div class="section-header">
+                <div class="section-header-top">
+                    <span class="eyebrow"><span class="eyebrow-index">01</span>Overview</span>
+                    <span class="header-note">Campus Lost &amp; Found</span>
+                </div>
                 <h1>Dashboard</h1>
-                <p class="section-subtitle">Overview of all campus lost and found items</p>
+                <p class="section-subtitle">A live overview of lost, found, and collected items across campus.</p>
             </div>
             <div class="stats-grid" id="stats-grid">
                 <div class="stat-card stat-total" id="stat-total">
@@ -158,8 +162,12 @@
         <!-- ===== REPORT LOST ITEM PAGE ===== -->
         <section class="page" id="page-report-lost">
             <div class="section-header">
+                <div class="section-header-top">
+                    <span class="eyebrow"><span class="eyebrow-index">02</span>Report Lost</span>
+                    <span class="header-note">Lost item</span>
+                </div>
                 <h1>Report a Lost Item</h1>
-                <p class="section-subtitle">Describe the item you've lost so others can help find it</p>
+                <p class="section-subtitle">Describe the item you've lost so others can help find it.</p>
             </div>
             <form class="report-form" id="form-report-lost" novalidate>
                 <input type="hidden" name="reportType" value="LOST">
@@ -226,8 +234,12 @@
         <!-- ===== REPORT FOUND ITEM PAGE ===== -->
         <section class="page" id="page-report-found">
             <div class="section-header">
+                <div class="section-header-top">
+                    <span class="eyebrow"><span class="eyebrow-index">03</span>Report Found</span>
+                    <span class="header-note">Found item</span>
+                </div>
                 <h1>Report a Found Item</h1>
-                <p class="section-subtitle">Help reunite someone with their belongings</p>
+                <p class="section-subtitle">Help reunite someone with their belongings.</p>
             </div>
             <form class="report-form" id="form-report-found" novalidate>
                 <input type="hidden" name="reportType" value="FOUND">
@@ -294,8 +306,12 @@
         <!-- ===== COLLECTION HISTORY PAGE ===== -->
         <section class="page" id="page-collection-history">
             <div class="section-header">
+                <div class="section-header-top">
+                    <span class="eyebrow"><span class="eyebrow-index">04</span>Archive</span>
+                    <span class="header-note">Verified handovers</span>
+                </div>
                 <h1>Collection History</h1>
-                <p class="section-subtitle">Audit trail of all verified item handovers</p>
+                <p class="section-subtitle">An audit trail of every verified item handover.</p>
             </div>
             <div class="history-table-wrapper" id="history-table-wrapper">
                 <table class="history-table" id="history-table">
@@ -324,9 +340,13 @@
 
         <!-- ===== ORGANISER LOGIN PAGE ===== -->
         <section class="page" id="page-organiser-login">
-            <div class="section-header">
+            <div class="section-header section-header-centered">
+                <div class="section-header-top">
+                    <span class="eyebrow"><span class="eyebrow-index">05</span>Access</span>
+                    <span class="header-note">Organiser only</span>
+                </div>
                 <h1>Organiser Login</h1>
-                <p class="section-subtitle">Sign in to manage item collections and verify handovers</p>
+                <p class="section-subtitle">Sign in to manage item collections and verify handovers.</p>
             </div>
             <div class="login-card">
                 <div class="login-icon">
@@ -358,11 +378,12 @@
 
         <!-- ===== ORGANISER DASHBOARD (visible after login) ===== -->
         <section class="page" id="page-organiser-dashboard">
-            <div class="section-header">
+            <div class="section-header organiser-page-header">
                 <div class="organiser-header">
-                    <div>
+                    <div class="organiser-header-copy">
+                        <span class="eyebrow"><span class="eyebrow-index">05</span>Organiser panel</span>
                         <h1>Organiser Panel</h1>
-                        <p class="section-subtitle">Manage collections and verify item handovers</p>
+                        <p class="section-subtitle">Manage collections and verify item handovers.</p>
                     </div>
                     <div class="organiser-info">
                         <span class="organiser-badge" id="organiser-badge">
@@ -375,10 +396,10 @@
             </div>
             <!-- Found Items Section (Collection Verification) -->
             <div class="organiser-section">
-                <div class="sub-heading-wrapper" style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px; margin-bottom: 12px;">
+                <div class="organiser-section-header">
                     <div>
-                        <h2 class="sub-heading" style="margin: 0;">Pending Found Items (Ready for Collection)</h2>
-                        <p class="section-subtitle" style="margin: 4px 0 0; font-size: 0.85rem; color: var(--gray-500);">Physical items held in storage awaiting claimant handover verification</p>
+                        <h2 class="sub-heading">Pending Found Items <span class="sub-heading-muted">(Ready for Collection)</span></h2>
+                        <p class="section-subtitle organiser-section-note">Physical items held in storage awaiting claimant handover verification.</p>
                     </div>
                     <span class="badge badge-found" id="count-organiser-found">0 items</span>
                 </div>
@@ -393,11 +414,11 @@
             </div>
 
             <!-- Lost Items Section (Reference & Matching) -->
-            <div class="organiser-section" style="margin-top: 40px;">
-                <div class="sub-heading-wrapper" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <div class="organiser-section">
+                <div class="organiser-section-header">
                     <div>
-                        <h2 class="sub-heading" style="margin: 0;">Reported Lost Items (Awaiting Match)</h2>
-                        <p class="section-subtitle" style="margin: 4px 0 0; font-size: 0.85rem; color: var(--gray-500);">Items reported lost by students; match against incoming found items</p>
+                        <h2 class="sub-heading">Reported Lost Items <span class="sub-heading-muted">(Awaiting Match)</span></h2>
+                        <p class="section-subtitle organiser-section-note">Items reported lost by students; match against incoming found items.</p>
                     </div>
                     <span class="badge badge-lost" id="count-organiser-lost">0 items</span>
                 </div>
@@ -414,7 +435,7 @@
     </main>
 
     <!-- ========== ITEM DETAIL MODAL ========== -->
-    <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-item-name">
         <div class="modal" id="item-modal">
             <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
             <div class="modal-body">
