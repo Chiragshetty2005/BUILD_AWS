@@ -53,8 +53,7 @@ npx -y serve .
 | AWS adapter (frontend) | ✅ Created |
 | Cognito authentication | ✅ Created |
 | AWS deployment guide | ✅ Complete |
-| Project report | ✅ Complete |
-| Viva questions (20) | ✅ Complete |
+
 
 ---
 
