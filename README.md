@@ -96,8 +96,6 @@ AWS/
 │   └── get_image_url/      # GET /images/{key} — S3 pre-signed download
 ├── docs/
 │   ├── AWS_DEPLOYMENT_GUIDE.md  # Step-by-step AWS setup
-│   ├── PROJECT_REPORT.md        # Full project report
-│   ├── VIVA_QUESTIONS.md        # 20 viva Q&A
 │   └── TESTING_CHECKLIST.md     # Complete testing checklist
 ```
 
@@ -204,15 +202,13 @@ AWS/
 - [x] **Phase 3:** AWS backend (Lambda, API Gateway, DynamoDB schema, AWS adapter)
 - [x] **Phase 4:** Cognito authentication (integrated in auth.js)
 - [x] **Phase 5:** S3 pre-signed uploads/downloads, CloudWatch logging
-- [x] **Phase 6:** Deployment guide, project report, viva questions, testing checklist
+- [x] **Phase 6:** Deployment guide , testing checklist
 
 ## 📚 Documentation
 
 | Document | Location |
 |----------|----------|
 | AWS Deployment Guide | `docs/AWS_DEPLOYMENT_GUIDE.md` |
-| Project Report | `docs/PROJECT_REPORT.md` |
-| Viva Questions (20) | `docs/VIVA_QUESTIONS.md` |
 | Testing Checklist | `docs/TESTING_CHECKLIST.md` |
 
 ---
