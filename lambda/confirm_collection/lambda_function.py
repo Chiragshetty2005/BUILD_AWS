@@ -149,6 +149,7 @@ def lambda_handler(event, context):
                         'Put': {
                             'TableName': HISTORY_TABLE,
                             'Item': {
+                                'historyId': {'S': record_id},
                                 'recordId': {'S': record_id},
                                 'itemId': {'S': item_id},
                                 'itemName': {'S': item.get('itemName', '')},

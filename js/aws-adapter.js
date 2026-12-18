@@ -167,50 +167,54 @@ const AwsAdapter = {
      * Caches URLs in memory to avoid repeated network calls.
      * Fails gracefully and returns null if the image cannot be resolved.
      */
+
     async getImageUrl(imageKey) {
         if (!imageKey) return null;
+
         if (this._imageCache && this._imageCache[imageKey]) {
             return this._imageCache[imageKey];
         }
+
         try {
-            const data = await this._fetch(`/images/${encodeURIComponent(imageKey)}`);
+            const encodedKey = imageKey
+                .split('/')
+                .map(segment => encodeURIComponent(segment))
+                .join('/');
+
+            const data = await this._fetch(`/images/${encodedKey}`);
+
             if (data && data.imageUrl) {
                 if (!this._imageCache) this._imageCache = {};
                 this._imageCache[imageKey] = data.imageUrl;
                 return data.imageUrl;
             }
         } catch (err) {
-            console.warn(`[AwsAdapter] Image lookup failed for key "${imageKey}":`, err.message);
+            console.warn(
+                `[AwsAdapter] Image lookup failed for key "${imageKey}":`,
+                err.message
+            );
         }
+
         return null;
     },
 
+
+
     /** Confirm collection (organiser-only) */
     async confirmCollection(itemId, claimantName, organiser) {
-        // Note: organiser info is derived from JWT on the backend.
-        // We only send claimantName in the request body.
-        // Deployed API Gateway route: POST /items/{itemId} (Cognito authorizer configured)
-        const path = `/items/${encodeURIComponent(itemId)}`;
-        try {
-            return await this._fetch(path, {
-                method: 'POST',
-                body: JSON.stringify({ claimantName }),
-            });
-        } catch (err) {
-            // Fallback in case route is mounted under /items/{itemId}/collect
-            if (err.message && (err.message.includes('404') || err.message.includes('Missing Authentication Token'))) {
-                return await this._fetch(`/items/${encodeURIComponent(itemId)}/collect`, {
-                    method: 'POST',
-                    body: JSON.stringify({ claimantName }),
-                });
-            }
-            throw err;
-        }
+        // Organiser identity is verified using the Cognito JWT on the backend.
+        const path = `/items/${encodeURIComponent(itemId)}/collect`;
+
+        return await this._fetch(path, {
+            method: 'POST',
+            body: JSON.stringify({ claimantName }),
+        });
     },
+
 
     /** Get collection history */
     async getCollectionHistory() {
-        return this._fetch('/collection-history');
+        return this._fetch('/collection_history');
     },
 
     /** Get summary stats (calculated from raw items without image fetches) */

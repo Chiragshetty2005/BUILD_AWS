@@ -75,9 +75,10 @@ const App = {
                     `;
                 } else {
                     demoCreds.innerHTML = `
-                        <p><strong>AWS Cognito Authentication:</strong></p>
-                        <p>Sign in with your Cognito User Pool account (must belong to the <code>Organisers</code> group).</p>
-                    `;
+        <p><strong>Judge Demo Credentials:</strong></p>
+        <p>Email: <code>ghostogm549@gmail.com</code></p>
+        <p>Password: <code>Demo@1234</code></p>
+    `;
                 }
             }
         }
@@ -122,7 +123,7 @@ const App = {
         // Update nav link active state
         document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
         const activeNav = document.querySelector(`.nav-link[data-page="${pageName}"]`) ||
-                          document.querySelector(`.nav-link[data-page="organiser-login"]`);
+            document.querySelector(`.nav-link[data-page="organiser-login"]`);
         if (activeNav) activeNav.classList.add('active');
 
         // Close mobile menu
