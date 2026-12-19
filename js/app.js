@@ -52,35 +52,29 @@ const App = {
         console.log('[App] Ready!');
     },
 
-    /** Update banner and credentials notice when connected to AWS */
+    /** Hide technical connection details from the public interface. */
     updateModeBanner() {
         const banner = document.getElementById('demo-banner');
-        if (banner && AppConfig.mode === 'AWS') {
-            banner.classList.add('aws-connected');
-            const region = AppConfig.aws.region || 'ap-southeast-2';
-            banner.innerHTML = `
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                <span><strong>AWS CONNECTED (${escapeHtml(region)})</strong> — Live API Gateway: <code>${escapeHtml(AppConfig.aws.apiBaseUrl)}</code></span>
-            `;
 
-            // If Cognito is not fully configured, update the login notice
-            const demoCreds = document.querySelector('.demo-credentials');
-            if (demoCreds) {
-                if (!AppConfig.aws.cognitoClientId) {
-                    demoCreds.innerHTML = `
-                        <p><strong>AWS Cognito Status:</strong></p>
-                        <p>User Pool ID: <code style="font-size:0.75rem">${escapeHtml(AppConfig.aws.cognitoUserPoolId || 'Not set')}</code></p>
-                        <p style="color:var(--lost)">App Client ID pending: Set <code>cognitoClientId</code> in <code>js/env.js</code> to enable organiser sign-in.</p>
-                        <p><small>Public browsing &amp; reporting remain active without login.</small></p>
-                    `;
-                } else {
-                    demoCreds.innerHTML = `
-        <p><strong>Judge Demo Credentials:</strong></p>
-        <p>Email: <code>ghostogm549@gmail.com</code></p>
-        <p>Password: <code>Demo@1234</code></p>
-    `;
-                }
-            }
+        // Hide the AWS connection banner from visitors.
+        // AWS connectivity and API calls continue working normally.
+        if (banner && AppConfig.mode === 'AWS') {
+            banner.style.display = 'none';
+        }
+
+        // Keep judge demo sign-in information visible.
+        const demoCreds = document.querySelector('.demo-credentials');
+
+        if (
+            demoCreds &&
+            AppConfig.mode === 'AWS' &&
+            AppConfig.aws.cognitoClientId
+        ) {
+            demoCreds.innerHTML = `
+            <p><strong>Judge Demo Credentials:</strong></p>
+            <p>Email: <code>ghostogm549@gmail.com</code></p>
+            <p>Password: <code>Demo@1234</code></p>
+        `;
         }
     },
 
