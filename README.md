@@ -4,6 +4,8 @@ A serverless web application built on AWS to help college students report lost o
 
 **Live Application:** [https://d2p3f0huycvfzk.cloudfront.net](https://d2p3f0huycvfzk.cloudfront.net)
 
+**Video Walkthrough:** [https://youtu.be/z8WebKKRfiM](https://youtu.be/z8WebKKRfiM)
+
 ---
 
 ## Problem Statement
@@ -107,6 +109,7 @@ flowchart TB
 ## Live Application
 
 - **Live URL:** [https://d2p3f0huycvfzk.cloudfront.net](https://d2p3f0huycvfzk.cloudfront.net)
+- **Video Walkthrough:** [https://youtu.be/z8WebKKRfiM](https://youtu.be/z8WebKKRfiM)
 
 Students can browse the dashboard, search items, view collection history, and submit lost or found reports directly without logging in.
 
