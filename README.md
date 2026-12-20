@@ -136,7 +136,7 @@ For hackathon evaluation of the **Organiser Panel**, the Organiser Login page di
 
 ---
 
-## Project Structure
+## Project Structures
 
 ```text
 .
@@ -193,7 +193,7 @@ The project includes several basic cloud security practices suited for a student
 
 ---
 
-## Testing
+## Testings
 
 The following end-to-end features have been tested against the deployed AWS environment:
 
